@@ -54,9 +54,10 @@ public class LibraryServiceTests
         decimal result = service.CalculateFine(4, "STUDENT");
         Assert.That(result, Is.EqualTo(2m));
 
+        // 4. Verify / Times.Once за валидно закъснение.
         mock.Verify(x => x.GetDailyRate("STUDENT"), Times.Once());
     }
-    // 4. Verify / Times.Once за валидно закъснение.
+    // 5. Verify / Times.Never и It.IsAny<string>() при 0 дни.
     [Test]
     public void CalculateFine_and_GetDailyRate_ShouldHaveExpectedBehaviour()
     {
@@ -67,5 +68,4 @@ public class LibraryServiceTests
 
         mock.Verify(x => x.GetDailyRate("STUDENT"), Times.Never(), It.IsAny<string>());
     }
-    // 5. Verify / Times.Never и It.IsAny<string>() при 0 дни.
 }
