@@ -44,6 +44,28 @@ public class LibraryServiceTests
         Assert.Throws<ArgumentOutOfRangeException>(()=>service.CanBorrow(-1));
     }
     // 3. Setup / Returns: дневна ставка 0.50m за "STUDENT".
+    [Test]
+    public void GetDailyRate_Returns_Correctly()
+    {
+        var mock = new Mock<IDailyRateService>();
+        mock.Setup(x => x.GetDailyRate("STUDENT")).Returns(0.50m);
+
+        var service = new LibraryService(mock.Object);
+        decimal result = service.CalculateFine(4, "STUDENT");
+        Assert.That(result, Is.EqualTo(2m));
+
+        mock.Verify(x => x.GetDailyRate("STUDENT"), Times.Once());
+    }
     // 4. Verify / Times.Once за валидно закъснение.
+    [Test]
+    public void CalculateFine_and_GetDailyRate_ShouldHaveExpectedBehaviour()
+    {
+        var mock = new Mock<IDailyRateService>();
+        var service = new LibraryService(mock.Object);
+        decimal result = service.CalculateFine(0, "STUDENT");
+        Assert.That(result, Is.EqualTo(0m));
+
+        mock.Verify(x => x.GetDailyRate("STUDENT"), Times.Never(), It.IsAny<string>());
+    }
     // 5. Verify / Times.Never и It.IsAny<string>() при 0 дни.
 }
